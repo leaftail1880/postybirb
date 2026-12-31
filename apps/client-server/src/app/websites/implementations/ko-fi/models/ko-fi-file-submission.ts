@@ -7,9 +7,9 @@ import {
 } from '@postybirb/form-builder';
 import {
   DescriptionType,
-  DescriptionValue,
+  type DescriptionValue,
   SubmissionRating,
-  TagValue,
+  type TagValue,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 import { KoFiAccountData } from './ko-fi-account-data';

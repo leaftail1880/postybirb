@@ -1,7 +1,7 @@
 import { lingui } from '@lingui/vite-plugin';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import react from '@vitejs/plugin-react-swc';
-import { defineConfig } from 'electron-vite';
+import { defineConfig, swcPlugin } from 'electron-vite';
 import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
@@ -54,11 +54,20 @@ export default defineConfig(({ mode }) => {
     main: {
       resolve: {
         alias: [
-          // { find: /environments\/environment$/, replacement: environmentFile },
+          // Equivalent of Nx fileReplacements. The regex must match the whole
+          // specifier, because only the matched part gets replaced.
+          { find: /^.*\/environments\/environment$/, replacement: environmentFile },
           { find: 'apps', replacement: resolve(root, 'apps') },
         ],
       },
-      plugins: [nxViteTsPaths(), copyElectronAssets()],
+      // esbuild cannot emit decorator metadata, which NestJS injection needs.
+      plugins: [
+        // useDefineForClassFields must stay off: website decorators write to the
+        // prototype, which an emitted class field would shadow with undefined.
+        swcPlugin({ transformOptions: { useDefineForClassFields: false } }),
+        nxViteTsPaths(),
+        copyElectronAssets(),
+      ],
       define: {
         __BUILD_VERSION__: JSON.stringify(packageVersion),
       },
@@ -75,6 +84,9 @@ export default defineConfig(({ mode }) => {
           output: {
             entryFileNames: 'index.js',
             chunkFileNames: 'chunk-[name]-[hash].js',
+            // Honour __esModule on externals (CommonJS and required ESM), so
+            // default imports resolve to the default export.
+            interop: 'auto',
           },
         },
       },
@@ -95,18 +107,12 @@ export default defineConfig(({ mode }) => {
     },
     renderer: {
       root: resolve(root, 'apps/postybirb-ui'),
-      resolve: {
-        alias: {
-          '@tiptap/react/menus': resolve(
-            root,
-            'node_modules/@tiptap/react/dist/menus/index.js',
-          ),
-        },
-      },
+      // Served from the root of the embedded HTTPS server.
+      base: '/',
       server: {
         port: 4200,
         host: '127.0.0.1',
-        fs: { allow: [resolve(root, 'node_modules')] },
+        fs: { allow: [root] },
       },
       build: {
         outDir: resolve(root, 'dist/apps/postybirb-ui'),

@@ -8,7 +8,7 @@ import {
 } from '@postybirb/form-builder';
 import {
   DescriptionType,
-  DescriptionValue,
+  type DescriptionValue,
   SubmissionRating,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';

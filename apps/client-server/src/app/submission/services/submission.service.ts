@@ -1,3 +1,4 @@
+import type { ForwardRef } from '../../common/types/forward-ref';
 import {
   ApplyMultiSubmissionDto,
   ApplyTemplateOptionsDto,
@@ -72,9 +73,9 @@ export class SubmissionService
 
   constructor(
     @Inject(forwardRef(() => WebsiteOptionsService))
-    private readonly websiteOptionsService: WebsiteOptionsService,
+    private readonly websiteOptionsService: ForwardRef<WebsiteOptionsService>,
     @Inject(forwardRef(() => FileSubmissionService))
-    private readonly fileSubmissionService: FileSubmissionService,
+    private readonly fileSubmissionService: ForwardRef<FileSubmissionService>,
     private readonly messageSubmissionService: MessageSubmissionService,
     private readonly submissionEventPublisher: SubmissionEventPublisher,
     private readonly postingActivity: PostingActivityService,

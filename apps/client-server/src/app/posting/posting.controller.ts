@@ -1,4 +1,4 @@
-import { GetIncompleteWorkDto, UnitOfWorkId } from '@postybirb/types';
+import { GetIncompleteWorkDto, type UnitOfWorkId } from '@postybirb/types';
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 

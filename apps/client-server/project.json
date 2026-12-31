@@ -5,44 +5,17 @@
   "projectType": "application",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "nx-electron:build",
-      "outputs": ["{options.outputPath}"],
-      "options": {
-        "outputPath": "dist/apps/client-server",
-        "main": "apps/client-server/src/main.ts",
-        "tsConfig": "apps/client-server/tsconfig.app.json",
-        "assets": ["apps/client-server/src/assets"]
-      },
-      "configurations": {
-        "production": {
-          "optimization": true,
-          "extractLicenses": true,
-          "inspect": false,
-          "fileReplacements": [
-            {
-              "replace": "apps/client-server/src/environments/environment.ts",
-              "with": "apps/client-server/src/environments/environment.prod.ts"
-            }
-          ]
-        }
-      }
-    },
-    "serve": {
-      "executor": "@nx/js:node",
-      "options": {
-        "buildTarget": "client-server:build",
-        "inspect": true,
-        "port": 9229
-      }
-    },
     "lint": {
       "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
+      "outputs": [
+        "{options.outputFile}"
+      ]
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/apps/client-server"],
+      "outputs": [
+        "{workspaceRoot}/coverage/apps/client-server"
+      ],
       "options": {
         "jestConfig": "apps/client-server/jest.config.ts"
       }

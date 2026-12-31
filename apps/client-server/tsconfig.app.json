@@ -2,7 +2,8 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
-    "module": "commonjs",
+    "moduleResolution": "bundler",
+    "module": "preserve",
     "types": ["node"],
     "emitDecoratorMetadata": true,
     "target": "es2021"

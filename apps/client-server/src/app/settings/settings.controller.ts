@@ -1,5 +1,5 @@
 import {
-  EntityId,
+  type EntityId,
   UpdateSettingsDto,
   UpdateStartupSettingsDto,
 } from '@postybirb/types';

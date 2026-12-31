@@ -4,7 +4,7 @@ import {
   TagField,
   TitleField,
 } from '@postybirb/form-builder';
-import { DescriptionType, DescriptionValue, TagValue } from '@postybirb/types';
+import { DescriptionType, type DescriptionValue, type TagValue } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 import {
   DISCORD_COMPONENT_TEXT_LIMIT,

@@ -5,7 +5,7 @@ import {
   CreateSubmissionDto,
   ISubmissionDto,
   ReorderSubmissionDto,
-  SubmissionId,
+  type SubmissionId,
   SubmissionType,
   UpdateSubmissionDto,
   UpdateSubmissionTemplateNameDto,

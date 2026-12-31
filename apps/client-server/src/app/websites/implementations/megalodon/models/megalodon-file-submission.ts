@@ -8,10 +8,10 @@ import {
 import {
   DefaultTagValue,
   DescriptionType,
-  DescriptionValue,
+  type DescriptionValue,
   MegalodonAccountData,
   SubmissionRating,
-  TagValue,
+  type TagValue,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 

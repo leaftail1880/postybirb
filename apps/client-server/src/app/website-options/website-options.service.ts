@@ -1,3 +1,4 @@
+import type { ForwardRef } from '../common/types/forward-ref';
 import {
   BadRequestException,
   forwardRef,
@@ -74,7 +75,7 @@ export class WebsiteOptionsService
 
   constructor(
     @Inject(forwardRef(() => SubmissionService))
-    private readonly submissionService: SubmissionService,
+    private readonly submissionService: ForwardRef<SubmissionService>,
     private readonly accountService: AccountService,
     private readonly accountTemplateDefaultsService: AccountTemplateDefaultsService,
     private readonly formGeneratorService: FormGeneratorService,

@@ -9096,17 +9096,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/html@patch:@tiptap/html@npm%3A3.15.3#~/.yarn/patches/@tiptap-html-npm-3.15.3-a9641901db.patch":
-  version: 3.15.3
-  resolution: "@tiptap/html@patch:@tiptap/html@npm%3A3.15.3#~/.yarn/patches/@tiptap-html-npm-3.15.3-a9641901db.patch::version=3.15.3&hash=8d1ed8"
-  peerDependencies:
-    "@tiptap/core": ^3.15.3
-    "@tiptap/pm": ^3.15.3
-    happy-dom: ^20.0.2
-  checksum: 10c0/ccaaa32cd1a3154e102215a73dc3d59c45060c4929feafd8810318af4fb92acd999317f6389be79cd2f957e1ee263f25c926a7fe677cc697758ad16f0687e455
-  languageName: node
-  linkType: hard
-
 "@tiptap/pm@npm:^3.19.0":
   version: 3.19.0
   resolution: "@tiptap/pm@npm:3.19.0"
@@ -21738,6 +21727,7 @@ __metadata:
     "@opentelemetry/sdk-logs": "npm:0.208.0"
     "@opentelemetry/sdk-trace-base": "npm:2.2.0"
     "@swc-contrib/mut-cjs-exports": "npm:^14.12.0"
+    "@swc/core": "npm:^1.12.11"
     "@swc/jest": "npm:0.2.39"
     "@tabler/icons-react": "npm:^3.19.0"
     "@tanstack/react-virtual": "npm:^3.13.18"
@@ -21771,7 +21761,7 @@ __metadata:
     "@tiptap/extension-text-style": "npm:^3.19.0"
     "@tiptap/extension-underline": "npm:^3.19.0"
     "@tiptap/extensions": "npm:^3.19.0"
-    "@tiptap/html": "patch:@tiptap/html@npm%3A3.15.3#~/.yarn/patches/@tiptap-html-npm-3.15.3-a9641901db.patch"
+    "@tiptap/html": "npm:3.15.3"
     "@tiptap/pm": "npm:^3.19.0"
     "@tiptap/react": "npm:^3.19.0"
     "@tiptap/suggestion": "npm:^3.19.0"

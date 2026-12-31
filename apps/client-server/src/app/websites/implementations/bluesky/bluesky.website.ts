@@ -5,8 +5,8 @@ import {
   AppBskyEmbedRecord,
   AppBskyEmbedRecordWithMedia,
   AppBskyEmbedVideo,
-  AppBskyFeedThreadgate,
   AppBskyFeedPost,
+  AppBskyFeedThreadgate,
   AppBskyRichtextFacet,
   AppBskyVideoDefs,
   AppBskyVideoGetJobStatus,
@@ -202,7 +202,7 @@ export default class Bluesky
     cancellationToken.throwIfAborted();
 
     const agent = this.getLoggedInAgent();
-    const reply = await this.getAppBskyFeedPost.ReplyRef(agent, postData.options.replyToUrl);
+    const reply = await this.getReplyRef(agent, postData.options.replyToUrl);
 
     const embed = await this.uploadEmbeds(agent, files, cancellationToken);
     const postResult = await this.createPost(postData, agent, embed, reply);
@@ -230,7 +230,7 @@ export default class Bluesky
       | undefined
       | $Typed<AppBskyEmbedImages.Main>
       | $Typed<AppBskyEmbedVideo.Main>,
-    reply: ReplyRef | null,
+    reply: AppBskyFeedPost.ReplyRef | null,
   ) {
     let labels: $Typed<ComAtprotoLabelDefs.SelfLabels> | undefined;
     const contentLabels = postData.options.labelRating.filter(
@@ -499,7 +499,7 @@ export default class Bluesky
   private async getReplyRef(
     agent: LoggedInAgent,
     url?: string,
-  ): Promise<ReplyRef | null> {
+  ): Promise<AppBskyFeedPost.ReplyRef | null> {
     if (!url?.trim()) return null;
 
     const postId = this.getPostIdFromUrl(url);
@@ -753,7 +753,7 @@ export default class Bluesky
     // Uploading an already-processed video returns 409 conflict, but a valid
     // response that contains a job id at top level.
     const videoUpload = await this.checkFetchResult<
-      JobStatus | AppBskyVideoUploadVideo.OutputSchema
+      AppBskyVideoDefs.JobStatus | AppBskyVideoUploadVideo.OutputSchema
     >(fetch(url, req), true).catch((err) => {
       this.logger.error(err);
       throw new Error('Checking video processing status failed', {
@@ -790,7 +790,7 @@ export default class Bluesky
       15 * 60 * 1000,
     );
     try {
-      let jobStatus: JobStatus;
+      let jobStatus: AppBskyVideoDefs.JobStatus;
       do {
         await delay(4000, undefined, { signal: controller.signal });
         this.logger.debug(`Polling video processing status at ${url}`);

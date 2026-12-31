@@ -1,5 +1,5 @@
 import { RadioField } from '@postybirb/form-builder';
-import { ContentBlurValue } from '../twitter-api-service/twitter-api-service';
+import { type ContentBlurValue } from '../twitter-api-service/twitter-api-service';
 import { TwitterMessageSubmission } from './twitter-message-submission';
 
 export class TwitterFileSubmission extends TwitterMessageSubmission {

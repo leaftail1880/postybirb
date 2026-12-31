@@ -1,5 +1,5 @@
 import { SelectField, TagField } from '@postybirb/form-builder';
-import { TagValue } from '@postybirb/types';
+import { type TagValue } from '@postybirb/types';
 import { sql } from 'drizzle-orm';
 import { MigrateWebsiteOptions } from '../../../decorators/migrate-website-options.decorator';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';

@@ -1,5 +1,5 @@
 import { BooleanField, SelectField, TagField } from '@postybirb/form-builder';
-import { TagValue } from '@postybirb/types';
+import { type TagValue } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 import { WeasylCategories } from './weasyl-categories';
 

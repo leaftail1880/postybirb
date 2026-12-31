@@ -9,8 +9,8 @@ import {
 import {
   DefaultTagValue,
   DescriptionType,
-  DescriptionValue,
-  TagValue,
+  type DescriptionValue,
+  type TagValue,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 

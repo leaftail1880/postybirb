@@ -4,7 +4,7 @@ import {
   SelectField,
   TagField,
 } from '@postybirb/form-builder';
-import { DescriptionType, DescriptionValue, TagValue } from '@postybirb/types';
+import { DescriptionType, type DescriptionValue, type TagValue } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 import { PicartoCategories } from './picarto-categories';
 import { PicartoSoftware } from './picarto-software';

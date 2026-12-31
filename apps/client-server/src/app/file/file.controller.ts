@@ -6,7 +6,7 @@ import {
   Res,
 } from '@nestjs/common';
 import { ApiNotFoundResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import { EntityId, IFileBuffer } from '@postybirb/types';
+import { type EntityId, IFileBuffer } from '@postybirb/types';
 import { SubmissionFile } from '@postybirb/database';
 import { Response } from 'express';
 import { FileService } from './file.service';

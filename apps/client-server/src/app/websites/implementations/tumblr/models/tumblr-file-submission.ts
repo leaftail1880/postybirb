@@ -7,9 +7,9 @@ import {
 import {
   DefaultTagValue,
   DescriptionType,
-  DescriptionValue,
+  type DescriptionValue,
   SubmissionRating,
-  TagValue,
+  type TagValue,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 import { TumblrAccountData } from './tumblr-account-data';

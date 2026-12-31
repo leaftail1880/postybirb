@@ -1,5 +1,5 @@
 import { DescriptionField, TagField } from '@postybirb/form-builder';
-import { DescriptionType, DescriptionValue, TagValue } from '@postybirb/types';
+import { DescriptionType, type DescriptionValue, type TagValue } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
 
 export class NewgroundsBaseSubmission extends BaseWebsiteOptions {

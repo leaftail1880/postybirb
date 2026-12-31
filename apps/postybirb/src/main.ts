@@ -1,5 +1,3 @@
-import './hui';
-
 // MUST run before any module that depends on configured electron paths
 // (e.g. @postybirb/fs evaluates StartupOptionsManager.get() at module load).
 import './bootstrap-electron-config';

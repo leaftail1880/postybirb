@@ -1,6 +1,6 @@
 import {
   CreateTagConverterDto,
-  EntityId,
+  type EntityId,
   UpdateTagConverterDto,
 } from '@postybirb/types';
 import { Body, Controller, Param, Patch, Post } from '@nestjs/common';

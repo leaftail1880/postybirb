@@ -1,5 +1,9 @@
 import { Logger, trackException } from '@postybirb/logger';
-import { StartupOptionsManager, toError } from '@postybirb/utils/common';
+import {
+    PostyBirbEnvConfig,
+    StartupOptionsManager,
+    toError,
+} from '@postybirb/utils/common';
 import {
     BrowserWindow,
     NativeImage,
@@ -8,17 +12,19 @@ import {
     screen,
 } from 'electron';
 import { join } from 'path';
+import { environment } from '../../environments/environment';
 import {
     MAIN_WINDOW_DEFAULT_HEIGHT,
     MAIN_WINDOW_DEFAULT_WIDTH,
     RENDERER_MAX_RELOADS,
     RENDERER_RELOAD_WINDOW_MS,
+    rendererAppPort,
 } from '../constants';
 import { startupLoader } from './loader';
 import { hardenMainWindowWebContents } from './security';
 
 const logger = Logger('MainWindow');
-const appIcon = join(__dirname, '../assets/app-icon.png');
+const appIcon = join(__dirname, 'assets/app-icon.png');
 
 /**
  * Owns the lifecycle of the single main application window: creation, focusing,
@@ -124,15 +130,17 @@ export class WindowManager {
   }
 
   private loadContent(window: BrowserWindow): void {
-    const rendererUrl = process.env.ELECTRON_RENDERER_URL;
-    const loadPromise = rendererUrl
-      ? window.loadURL(rendererUrl)
-      : window.loadFile(join(__dirname, '../../postybirb-ui/index.html'));
+    // Production loads from the embedded server, so the origin (and with it the
+    // renderer's localStorage) stays the same as in previous releases.
+    const url = environment.production
+      ? `https://localhost:${PostyBirbEnvConfig.port}`
+      : (process.env.ELECTRON_RENDERER_URL ??
+        `http://localhost:${rendererAppPort}`);
 
-    loadPromise.catch((error) => {
+    window.loadURL(url).catch((error) => {
       logger
         .withError(toError(error))
-        .error(`Failed to load main window content: ${rendererUrl ?? 'file:// renderer'}`);
+        .error(`Failed to load main window URL: ${url}`);
     });
   }
 

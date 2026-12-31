@@ -7,8 +7,8 @@ import {
 } from '@postybirb/form-builder';
 import {
   DescriptionType,
-  DescriptionValue,
-  TagValue,
+  type DescriptionValue,
+  type TagValue,
   TailspaceAccountData,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';

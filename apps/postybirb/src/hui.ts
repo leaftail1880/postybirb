@@ -1,2 +1,0 @@
-
-Error.stackTraceLimit = 100;

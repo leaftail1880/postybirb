@@ -1,6 +1,6 @@
 import {
   CreateUserConverterDto,
-  EntityId,
+  type EntityId,
   UpdateUserConverterDto,
 } from '@postybirb/types';
 import { Body, Controller, Param, Patch, Post } from '@nestjs/common';
