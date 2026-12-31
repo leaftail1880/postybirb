@@ -111,7 +111,7 @@ export default defineConfig(({ mode }) => {
       base: '/',
       server: {
         port: 4200,
-        host: '127.0.0.1',
+        host: 'localhost',
         fs: { allow: [root] },
       },
       build: {

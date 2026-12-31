@@ -10,6 +10,8 @@ import {
 import { app } from 'electron';
 import { join } from 'path';
 
+app.setName('postybirb')
+
 function getDataPath(name: Parameters<typeof app.getPath>[0]): string | null {
   try {
     return app.getPath(name);
