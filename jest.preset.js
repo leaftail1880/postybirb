@@ -8,11 +8,11 @@ const basePath = join(process.cwd(), 'scripts/jest');
 const config = {
   ...nxPreset,
   setupFiles: [join(basePath, 'jest.setup.ts')],
-  reporters: ['summary', join(basePath, 'jest.reporter.js')],
+  reporters: ['summary', join(basePath, 'jest.reporter.cjs')],
   slowTestThreshold: 7000,
   cacheDirectory: join(process.cwd(), '.jest'),
   testEnvironment: 'node',
-  resolver: join(basePath, 'jest.esm-resolver.js'),
+  resolver: join(basePath, 'jest.esm-resolver.cjs'),
   transformIgnorePatterns: [
     // These packages are CJS already and give warnings about swc not being able to read source maps for them in CI
     '/diagnostic-channel/',
