@@ -9,7 +9,7 @@ import {
   AppBskyFeedPost,
   AppBskyRichtextFacet,
   AppBskyVideoDefs,
-  AppBskyVideoGetAppBskyVideoDefs.JobStatus,
+  AppBskyVideoGetJobStatus,
   AppBskyVideoGetUploadLimits,
   AppBskyVideoUploadVideo,
   AtpAgent,

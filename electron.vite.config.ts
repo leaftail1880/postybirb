@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
     main: {
       resolve: {
         alias: [
-          { find: /environments\\/environment$/, replacement: environmentFile },
+          { find: /environments\/environment$/, replacement: environmentFile },
           { find: 'apps', replacement: resolve(root, 'apps') },
         ],
       },
