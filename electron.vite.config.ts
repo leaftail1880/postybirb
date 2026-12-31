@@ -56,7 +56,10 @@ export default defineConfig(({ mode }) => {
         alias: [
           // Equivalent of Nx fileReplacements. The regex must match the whole
           // specifier, because only the matched part gets replaced.
-          { find: /^.*\/environments\/environment$/, replacement: environmentFile },
+          {
+            find: /^.*\/environments\/environment$/,
+            replacement: environmentFile,
+          },
           { find: 'apps', replacement: resolve(root, 'apps') },
         ],
       },
@@ -89,6 +92,7 @@ export default defineConfig(({ mode }) => {
             interop: 'auto',
           },
         },
+        watch: {},
       },
     },
     preload: {
@@ -103,6 +107,7 @@ export default defineConfig(({ mode }) => {
         rollupOptions: {
           output: { entryFileNames: 'index.js' },
         },
+        watch: {},
       },
     },
     renderer: {

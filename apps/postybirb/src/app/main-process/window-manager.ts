@@ -136,6 +136,8 @@ export class WindowManager {
       : (process.env.ELECTRON_RENDERER_URL ??
         `http://localhost:${rendererAppPort}`);
 
+    // Fucking shit
+
     window.loadURL(url).catch((error) => {
       logger
         .withError(toError(error))
