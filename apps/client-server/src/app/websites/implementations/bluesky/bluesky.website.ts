@@ -5,7 +5,10 @@ import {
   AppBskyEmbedRecord,
   AppBskyEmbedRecordWithMedia,
   AppBskyEmbedVideo,
+  AppBskyFeedPost,
   AppBskyFeedThreadgate,
+  AppBskyRichtextFacet,
+  AppBskyVideoDefs,
   AppBskyVideoGetJobStatus,
   AppBskyVideoGetUploadLimits,
   AppBskyVideoUploadVideo,
@@ -15,9 +18,6 @@ import {
   ComAtprotoLabelDefs,
   ComAtprotoRepoStrongRef,
 } from '@atproto/api';
-import { ReplyRef } from '@atproto/api/dist/client/types/app/bsky/feed/post';
-import { isMention } from '@atproto/api/dist/client/types/app/bsky/richtext/facet';
-import { JobStatus } from '@atproto/api/dist/client/types/app/bsky/video/defs';
 import {
   BlueskyAccountData,
   BlueskyOAuthRoutes,
@@ -230,7 +230,7 @@ export default class Bluesky
       | undefined
       | $Typed<AppBskyEmbedImages.Main>
       | $Typed<AppBskyEmbedVideo.Main>,
-    reply: ReplyRef | null,
+    reply: AppBskyFeedPost.ReplyRef | null,
   ) {
     let labels: $Typed<ComAtprotoLabelDefs.SelfLabels> | undefined;
     const contentLabels = postData.options.labelRating.filter(
@@ -444,7 +444,7 @@ export default class Bluesky
     // When RichText.detectFacets encounters invalid mention (user does not exists) it sets did to empty string
     const invalidMentions = rt.facets
       ?.filter((e) =>
-        e.features.find((feature) => isMention(feature) && feature.did === ''),
+        e.features.find((feature) => AppBskyRichtextFacet.isMention(feature) && feature.did === ''),
       )
       .map((e) => rt.unicodeText.slice(e.index.byteStart, e.index.byteEnd));
 
@@ -499,7 +499,7 @@ export default class Bluesky
   private async getReplyRef(
     agent: LoggedInAgent,
     url?: string,
-  ): Promise<ReplyRef | null> {
+  ): Promise<AppBskyFeedPost.ReplyRef | null> {
     if (!url?.trim()) return null;
 
     const postId = this.getPostIdFromUrl(url);
@@ -753,7 +753,7 @@ export default class Bluesky
     // Uploading an already-processed video returns 409 conflict, but a valid
     // response that contains a job id at top level.
     const videoUpload = await this.checkFetchResult<
-      JobStatus | AppBskyVideoUploadVideo.OutputSchema
+      AppBskyVideoDefs.JobStatus | AppBskyVideoUploadVideo.OutputSchema
     >(fetch(url, req), true).catch((err) => {
       this.logger.error(err);
       throw new Error('Checking video processing status failed', {
@@ -790,7 +790,7 @@ export default class Bluesky
       15 * 60 * 1000,
     );
     try {
-      let jobStatus: JobStatus;
+      let jobStatus: AppBskyVideoDefs.JobStatus;
       do {
         await delay(4000, undefined, { signal: controller.signal });
         this.logger.debug(`Polling video processing status at ${url}`);

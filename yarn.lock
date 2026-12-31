@@ -93,105 +93,86 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atproto/api@npm:^0.15.7":
-  version: 0.15.27
-  resolution: "@atproto/api@npm:0.15.27"
+"@atproto/api@npm:^0.35.1":
+  version: 0.35.1
+  resolution: "@atproto/api@npm:0.35.1"
   dependencies:
-    "@atproto/common-web": "npm:^0.4.2"
-    "@atproto/lexicon": "npm:^0.4.12"
-    "@atproto/syntax": "npm:^0.4.0"
-    "@atproto/xrpc": "npm:^0.7.1"
-    await-lock: "npm:^2.2.2"
-    multiformats: "npm:^9.9.0"
+    "@atproto/common-web": "npm:^0.5.23"
+    "@atproto/lexicon": "npm:^0.7.25"
+    "@atproto/syntax": "npm:^0.8.0"
+    "@atproto/xrpc": "npm:^0.9.1"
+    await-lock: "npm:^3.0.0"
+    multiformats: "npm:^13.0.0"
     tlds: "npm:^1.234.0"
     zod: "npm:^3.23.8"
-  checksum: 10c0/dfe5a1e53d272d2d9ffd56f18bf4fa57024de0d7bc2dac1e2db6a3a37df5c221a5dc9532620392924565854640d3479789228e55177a874b65b7a735849ee437
+  checksum: 10c0/2c4aef3ae77de1cdcd3443e2c7f33b1d1005a30ae7ef7dcc6929b0e8c0625712874e5775f5be54137f42cf7bb0e35b207b555a92b46f59b8d7c8c4becd450851
   languageName: node
   linkType: hard
 
-"@atproto/common-web@npm:^0.4.2, @atproto/common-web@npm:^0.4.4":
-  version: 0.4.5
-  resolution: "@atproto/common-web@npm:0.4.5"
+"@atproto/common-web@npm:^0.5.23":
+  version: 0.5.23
+  resolution: "@atproto/common-web@npm:0.5.23"
   dependencies:
-    "@atproto/lex-data": "npm:0.0.1"
-    "@atproto/lex-json": "npm:0.0.1"
+    "@atproto/lex-data": "npm:^0.1.13"
+    "@atproto/lex-json": "npm:^0.2.1"
+    "@atproto/syntax": "npm:^0.8.0"
     zod: "npm:^3.23.8"
-  checksum: 10c0/a9f424607d731ab05b4d233d6ae7d36826b772079bdf49d43e62613b60e22042353702dcd88c08f60ad2e2da074d4d07d9e87106bcc6858394541e24cb61676c
+  checksum: 10c0/22f5478d7b67f264d13d6508fc7b30145c3aae03846930dee5980c3105a1add3adf691c9ff422ca761a97c4fe057ba002c5aea0d32a86fc75619c8f7954a4b4f
   languageName: node
   linkType: hard
 
-"@atproto/lex-data@npm:0.0.1":
-  version: 0.0.1
-  resolution: "@atproto/lex-data@npm:0.0.1"
+"@atproto/lex-data@npm:^0.1.13":
+  version: 0.1.13
+  resolution: "@atproto/lex-data@npm:0.1.13"
   dependencies:
-    "@atproto/syntax": "npm:0.4.1"
-    multiformats: "npm:^9.9.0"
+    multiformats: "npm:^13.0.0"
     tslib: "npm:^2.8.1"
-    uint8arrays: "npm:3.0.0"
-    unicode-segmenter: "npm:^0.14.0"
-  checksum: 10c0/ecf420f4e7d77a1582136112cc1c66a134c5bc2e6b4e007908a4a8426e3d8a67e423509451be8b72441d9d67ecd9e131d85f7458a8763b65e353c1d1e9047647
+    unicode-segmenter: "npm:^0.17.3"
+  checksum: 10c0/b153a7f0503dea681a1416d917b3892a5a0b085f370ea49bb73470d2e01c648d645013e0b11d004e2ee4e7148a9552039d5d290862939893eeb91363caf890b5
   languageName: node
   linkType: hard
 
-"@atproto/lex-json@npm:0.0.1":
-  version: 0.0.1
-  resolution: "@atproto/lex-json@npm:0.0.1"
+"@atproto/lex-json@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "@atproto/lex-json@npm:0.2.1"
   dependencies:
-    "@atproto/lex-data": "npm:0.0.1"
+    "@atproto/lex-data": "npm:^0.1.13"
     tslib: "npm:^2.8.1"
-  checksum: 10c0/158ed9c596463bedf14f30448df36c11be05ee5ace21c33a591db4158ce009944436dc030bac5b5dd2a61a7bbcbe23d203b141d807dc6ef6237aa849af437807
+  checksum: 10c0/c77c252da233002add11c0152b2276fd2e10f3a36522fb84b3fbd5236a1d616cbe641ab7263dfa370300c6a4ad3795d901f023194552facc1a586eed66b3baa4
   languageName: node
   linkType: hard
 
-"@atproto/lexicon@npm:^0.4.12":
-  version: 0.4.14
-  resolution: "@atproto/lexicon@npm:0.4.14"
+"@atproto/lexicon@npm:^0.7.25":
+  version: 0.7.25
+  resolution: "@atproto/lexicon@npm:0.7.25"
   dependencies:
-    "@atproto/common-web": "npm:^0.4.2"
-    "@atproto/syntax": "npm:^0.4.0"
+    "@atproto/common-web": "npm:^0.5.23"
+    "@atproto/lex-data": "npm:^0.1.13"
+    "@atproto/lex-json": "npm:^0.2.1"
+    "@atproto/syntax": "npm:^0.8.0"
+    multiformats: "npm:^13.0.0"
+    zod: "npm:^3.23.8"
+  checksum: 10c0/92d6f404da85a8dbdd9848005d50acf9cfbfcee176eb6b4d8706fe521909bafa56e638e5e8b2075e4a4822e841d70302f5af8a1e48832e47c84925ea66620803
+  languageName: node
+  linkType: hard
+
+"@atproto/syntax@npm:^0.8.0":
+  version: 0.8.0
+  resolution: "@atproto/syntax@npm:0.8.0"
+  dependencies:
     iso-datestring-validator: "npm:^2.2.2"
-    multiformats: "npm:^9.9.0"
-    zod: "npm:^3.23.8"
-  checksum: 10c0/e0ee15fde3539e46d6f719c51c3f5ff633c80f287f5a5c06ec16017beeb650526b074f03159c9b123b9caba0bf4c6446b19feda0ef907376382d64bd6555b8a9
-  languageName: node
-  linkType: hard
-
-"@atproto/lexicon@npm:^0.5.2":
-  version: 0.5.2
-  resolution: "@atproto/lexicon@npm:0.5.2"
-  dependencies:
-    "@atproto/common-web": "npm:^0.4.4"
-    "@atproto/syntax": "npm:^0.4.1"
-    iso-datestring-validator: "npm:^2.2.2"
-    multiformats: "npm:^9.9.0"
-    zod: "npm:^3.23.8"
-  checksum: 10c0/edab66f5893e6460817fdc1323205cfcd0872fc9cd1ae75474a2850ac52494be7f81a53bb0db0001758b7f64146cba2e7103cf28b0a9a72c40179512501ddcc5
-  languageName: node
-  linkType: hard
-
-"@atproto/syntax@npm:0.4.1":
-  version: 0.4.1
-  resolution: "@atproto/syntax@npm:0.4.1"
-  checksum: 10c0/111d85c29d3a90c9706aa1bd169ab147dd21bb43d13c1ae039d7d08e25b9ff168b441f47da3c34d5f8aa9347fa42432aab0459ee79bd1347b9a811a743631b2e
-  languageName: node
-  linkType: hard
-
-"@atproto/syntax@npm:^0.4.0, @atproto/syntax@npm:^0.4.1":
-  version: 0.4.3
-  resolution: "@atproto/syntax@npm:0.4.3"
-  dependencies:
     tslib: "npm:^2.8.1"
-  checksum: 10c0/d9ab47c1a438867453e383e410efd278439eac53076430d357599fb1224426c21065d6ef340bcbb36f40da64f6eda8ff608a001cdc787c85eed92f67f4bfa4fe
+  checksum: 10c0/4f55626226b8449545082921a3553cd92475e7eff8ee2a85d9756bf6d5c147b1357129bc8d938e85ee2318600d10e910b44a02b3be98a0db5e23a86ea18f1b81
   languageName: node
   linkType: hard
 
-"@atproto/xrpc@npm:^0.7.1":
-  version: 0.7.6
-  resolution: "@atproto/xrpc@npm:0.7.6"
+"@atproto/xrpc@npm:^0.9.1":
+  version: 0.9.1
+  resolution: "@atproto/xrpc@npm:0.9.1"
   dependencies:
-    "@atproto/lexicon": "npm:^0.5.2"
+    "@atproto/lexicon": "npm:^0.7.25"
     zod: "npm:^3.23.8"
-  checksum: 10c0/4e26e2fa92a0633deae4c4fbe3171f2ba799aa37e4ec786190b601f4eed0dbf756f28f78ff0900f49239ffaadb9b900f94a70cf67265ef8f7d5a36cf9d07baa9
+  checksum: 10c0/e301c55b992fdd3aef210fa6510e11e4bd41944549629aa14c1a2e840c57d3c535a533ce0559177c6f632ad9ff4c13a0721d949cfb657e4a8f0ac677ceecbd2a
   languageName: node
   linkType: hard
 
@@ -11124,10 +11105,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"await-lock@npm:^2.2.2":
-  version: 2.2.2
-  resolution: "await-lock@npm:2.2.2"
-  checksum: 10c0/bedf00dad44c6325a655bf3bd523ab9e1ce41023da6a8c379990c76ac1d942ac7e5301627ab84ba37917ab5247506ba429b7f6e4bf77074093f255571b9ad5ee
+"await-lock@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "await-lock@npm:3.0.0"
+  checksum: 10c0/1768fd046beb1ed16e7d74a1d84e586ffa2097320f781a96d3a92814c652cfb1c05e32e013aa50b263ef51191b7fa891b6c1651d86ea83b30c612670572127c4
   languageName: node
   linkType: hard
 
@@ -19875,10 +19856,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"multiformats@npm:^9.4.2, multiformats@npm:^9.9.0":
-  version: 9.9.0
-  resolution: "multiformats@npm:9.9.0"
-  checksum: 10c0/1fdb34fd2fb085142665e8bd402570659b50a5fae5994027e1df3add9e1ce1283ed1e0c2584a5c63ac0a58e871b8ee9665c4a99ca36ce71032617449d48aa975
+"multiformats@npm:^13.0.0":
+  version: 13.4.2
+  resolution: "multiformats@npm:13.4.2"
+  checksum: 10c0/b7be09b8bf8198d601c8f8c9a358b9a6aca5a14d61239a84f88d8266322e4e7c3015fe7bdf88b589b9993a4abb752defabb932719d1b457a53277e264c4cee11
   languageName: node
   linkType: hard
 
@@ -21669,7 +21650,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "postybirb@workspace:."
   dependencies:
-    "@atproto/api": "npm:^0.15.7"
+    "@atproto/api": "npm:^0.35.1"
     "@aws-crypto/sha256-js": "npm:^5.2.0"
     "@aws-sdk/client-s3": "npm:^3.925.0"
     "@azure/monitor-opentelemetry-exporter": "npm:1.0.0-beta.38"
@@ -25729,15 +25710,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"uint8arrays@npm:3.0.0":
-  version: 3.0.0
-  resolution: "uint8arrays@npm:3.0.0"
-  dependencies:
-    multiformats: "npm:^9.4.2"
-  checksum: 10c0/19efb7d2ba20ec2550d1ca5b453c01ad62e70098e6454d0a446b12991fa5f3286f8ee979e5cec020fac6b4cbbaad4597024dcc8b2c69365af95443cce1323e34
-  languageName: node
-  linkType: hard
-
 "unbox-primitive@npm:^1.1.0":
   version: 1.1.0
   resolution: "unbox-primitive@npm:1.1.0"
@@ -25830,10 +25802,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unicode-segmenter@npm:^0.14.0":
-  version: 0.14.0
-  resolution: "unicode-segmenter@npm:0.14.0"
-  checksum: 10c0/6a2402afc2b85b9fa83a42d241b5a2bb9f8a22854ff531c771b207646653796b27bdc58413c9c8a4041af0d512b98a8ef99698d1a8c930ed7e57e0e8df37d11e
+"unicode-segmenter@npm:^0.17.3":
+  version: 0.17.3
+  resolution: "unicode-segmenter@npm:0.17.3"
+  checksum: 10c0/4f960da725c953f706d17b556397d9c8226abf6590425fa43aed5ecfab64d795db87fb0cb086d73dbd80149e3cf33df439a9640fe88e6bac56261a8c938f832f
   languageName: node
   linkType: hard
 

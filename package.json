@@ -48,7 +48,7 @@
     "refresh:sql": "rm -rf node_modules/better-sqlite3/; yarn; yarn run electron-builder install-app-deps"
   },
   "dependencies": {
-    "@atproto/api": "^0.15.7",
+    "@atproto/api": "^0.35.1",
     "@aws-crypto/sha256-js": "^5.2.0",
     "@aws-sdk/client-s3": "^3.925.0",
     "@azure/monitor-opentelemetry-exporter": "1.0.0-beta.38",
