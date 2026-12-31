@@ -9,8 +9,11 @@ import {
 } from '@postybirb/utils/common';
 import { app } from 'electron';
 import { join } from 'path';
+import { environment } from './environments/environment';
 
-app.setName('postybirb')
+if (!environment.production) {
+  app.setName("Electron")
+}
 
 function getDataPath(name: Parameters<typeof app.getPath>[0]): string | null {
   try {
