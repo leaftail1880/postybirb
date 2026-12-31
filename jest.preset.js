@@ -2,7 +2,7 @@
 // @ts-expect-error No types for this import
 const { transform: _, ...nxPreset } = require('@nx/jest/preset').default;
 const { join } = require('path');
-const basePath = join(__dirname.split(/(app|lib)/)[0], 'scripts/jest');
+const basePath = join(process.cwd(), 'scripts/jest');
 
 /** @type {import('jest').Config} */
 const config = {
