@@ -1,9 +1,5 @@
 import { Logger, trackException } from '@postybirb/logger';
-import {
-    PostyBirbEnvConfig,
-    StartupOptionsManager,
-    toError,
-} from '@postybirb/utils/common';
+import { StartupOptionsManager, toError } from '@postybirb/utils/common';
 import {
     BrowserWindow,
     NativeImage,
@@ -12,13 +8,11 @@ import {
     screen,
 } from 'electron';
 import { join } from 'path';
-import { environment } from '../../environments/environment';
 import {
     MAIN_WINDOW_DEFAULT_HEIGHT,
     MAIN_WINDOW_DEFAULT_WIDTH,
     RENDERER_MAX_RELOADS,
     RENDERER_RELOAD_WINDOW_MS,
-    rendererAppPort,
 } from '../constants';
 import { startupLoader } from './loader';
 import { hardenMainWindowWebContents } from './security';
@@ -138,7 +132,7 @@ export class WindowManager {
     loadPromise.catch((error) => {
       logger
         .withError(toError(error))
-        .error(`Failed to load main window URL: ${url}`);
+        .error(`Failed to load main window content: ${rendererUrl ?? 'file:// renderer'}`);
     });
   }
 

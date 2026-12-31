@@ -11,7 +11,7 @@ pipeline, so it is not also run as a separate Nx build.
 - Preload: `dist/apps/postybirb/preload/index.js`
 - Electron assets and migrations: `dist/apps/postybirb/assets` and
   `dist/apps/postybirb/migrations`
-- Startup loader: `dist/apps/postybirb/app/loader`
+- Startup loader: `dist/apps/postybirb/loader`
 - Renderer: `dist/apps/postybirb-ui`
 
 The main bundle resolves the existing `apps/client-server/src/main` dynamic

@@ -1,5 +1,5 @@
 import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { defineConfig } from 'electron-vite';
 import { lingui } from '@lingui/vite-plugin';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
@@ -17,13 +17,13 @@ function copyElectronAssets() {
     closeBundle() {
       const copy = (from, to) => {
         if (!existsSync(from)) return;
-        mkdirSync(to.substring(0, to.lastIndexOf('/')), { recursive: true });
+        mkdirSync(dirname(to), { recursive: true });
         cpSync(from, to, { recursive: true });
       };
 
       copy(resolve(root, 'apps/postybirb/src/assets'), resolve(outputRoot, 'assets'));
       copy(resolve(root, 'apps/postybirb/src/migrations'), resolve(outputRoot, 'migrations'));
-      copy(resolve(root, 'apps/postybirb/src/app/loader'), resolve(outputRoot, 'app/loader'));
+      copy(resolve(root, 'apps/postybirb/src/app/loader'), resolve(outputRoot, 'loader'));
       copy(
         resolve(root, 'apps/client-server/src/assets/sharp-worker.js'),
         resolve(outputRoot, 'assets/sharp-worker.js'),
@@ -44,10 +44,10 @@ export default defineConfig(({ mode }) => {
   return {
     main: {
       resolve: {
-        alias: {
-          apps: resolve(root, 'apps'),
-          [resolve(root, 'apps/postybirb/src/environments/environment.ts')]: environmentFile,
-        },
+        alias: [
+          { find: /environments\\/environment$/, replacement: environmentFile },
+          { find: 'apps', replacement: resolve(root, 'apps') },
+        ],
       },
       plugins: [nxViteTsPaths(), copyElectronAssets()],
       define: {
