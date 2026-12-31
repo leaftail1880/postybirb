@@ -20,7 +20,12 @@
         "production": {
           "command": "electron-vite build --config electron.vite.config.ts --mode production"
         }
-      }
+      },
+      "inputs": [
+        "production",
+        "^production",
+        "{workspaceRoot}/apps/client-server/**/*"
+      ]
     },
     "serve": {
       "executor": "nx:run-commands",
