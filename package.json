@@ -254,6 +254,7 @@
     "electron": "42.10.1",
     "electron-builder": "26.16.1",
     "electron-builder-squirrel-windows": "26.16.1",
+    "electron-vite": "^5.0.0",
     "eslint": "8.57.1",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-airbnb-typescript": "^18.0.0",
@@ -284,8 +285,7 @@
     "typescript": "^5.8.3",
     "vite": "^7.3.2",
     "webpack": "^5.104.1",
-    "webpack-node-externals": "^3.0.0",
-    "electron-vite": "^5.0.0"
+    "webpack-node-externals": "^3.0.0"
   },
   "resolutions": {
     "node-abi": "^4.31.0",

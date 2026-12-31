@@ -31,7 +31,8 @@ export class UpdateService {
     autoUpdater.allowPrerelease = true;
 
     this.registerListeners();
-    if (!isDocker()) setTimeout(() => this.checkForUpdates(), 5_000);
+    console.log({isDocker})
+    if (!isDocker.default()) setTimeout(() => this.checkForUpdates(), 5_000);
   }
 
   /**

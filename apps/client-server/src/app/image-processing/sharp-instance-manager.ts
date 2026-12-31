@@ -1,4 +1,4 @@
-import { Injectable, OnModuleDestroy } from '@nestjs/common';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Logger } from '@postybirb/logger';
 import { PlatformService, PlatformWorkerProcess } from '@postybirb/platform';
 import { ImageResizeProps } from '@postybirb/types';
@@ -95,7 +95,7 @@ const MAX_CONCURRENT_WORKERS = Math.min(cpus().length, 3);
  * @class SharpInstanceManager
  */
 @Injectable()
-export class SharpInstanceManager implements OnModuleDestroy {
+export class SharpInstanceManager implements OnModuleDestroy, OnModuleInit {
   private readonly logger = Logger();
 
   /** Live worker processes, one per in-flight job. Tracked so they can all
@@ -120,7 +120,9 @@ export class SharpInstanceManager implements OnModuleDestroy {
 
   constructor(private readonly platform: PlatformService) {
     this.workerPath = this.resolveWorkerPath();
+  }
 
+  onModuleInit() {
     // Run health check asynchronously — don't block construction, but log
     // warnings if sharp is broken on this system. The .catch() is a safety net
     // to prevent unhandled rejection if something unexpected escapes the

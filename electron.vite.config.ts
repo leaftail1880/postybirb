@@ -1,9 +1,9 @@
-import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { defineConfig } from 'electron-vite';
 import { lingui } from '@lingui/vite-plugin';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import react from '@vitejs/plugin-react-swc';
+import { defineConfig } from 'electron-vite';
+import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 
 const root = __dirname;
 const outputRoot = resolve(root, 'dist/apps/postybirb');
@@ -15,18 +15,27 @@ function copyElectronAssets() {
   return {
     name: 'copy-electron-assets',
     closeBundle() {
-      const copy = (from, to) => {
+      const copy = (from: string, to: string) => {
         if (!existsSync(from)) return;
         mkdirSync(dirname(to), { recursive: true });
         cpSync(from, to, { recursive: true });
       };
 
-      copy(resolve(root, 'apps/postybirb/src/assets'), resolve(outputRoot, 'assets'));
-      copy(resolve(root, 'apps/postybirb/src/migrations'), resolve(outputRoot, 'migrations'));
-      copy(resolve(root, 'apps/postybirb/src/app/loader'), resolve(outputRoot, 'loader'));
+      copy(
+        resolve(root, 'apps/postybirb/src/assets'),
+        resolve(outputRoot, 'main', 'assets'),
+      );
+      copy(
+        resolve(root, 'apps/postybirb/src/migrations'),
+        resolve(outputRoot, 'main', 'migrations'),
+      );
+      copy(
+        resolve(root, 'apps/postybirb/src/app/loader'),
+        resolve(outputRoot, 'loader'),
+      );
       copy(
         resolve(root, 'apps/client-server/src/assets/sharp-worker.js'),
-        resolve(outputRoot, 'assets/sharp-worker.js'),
+        resolve(outputRoot, 'main', 'assets/sharp-worker.js'),
       );
     },
   };
@@ -45,7 +54,7 @@ export default defineConfig(({ mode }) => {
     main: {
       resolve: {
         alias: [
-          { find: /environments\/environment$/, replacement: environmentFile },
+          // { find: /environments\/environment$/, replacement: environmentFile },
           { find: 'apps', replacement: resolve(root, 'apps') },
         ],
       },
@@ -65,7 +74,7 @@ export default defineConfig(({ mode }) => {
           external: ['better-sqlite3', 'sharp', '@janhapke/sharp-electron'],
           output: {
             entryFileNames: 'index.js',
-            chunkFileNames: 'chunks/[name]-[hash].js',
+            chunkFileNames: 'chunk-[name]-[hash].js',
           },
         },
       },
@@ -101,6 +110,7 @@ export default defineConfig(({ mode }) => {
       },
       build: {
         outDir: resolve(root, 'dist/apps/postybirb-ui'),
+        rollupOptions: { input: resolve(root, 'apps/postybirb-ui/index.html') },
         emptyOutDir: true,
         reportCompressedSize: true,
         commonjsOptions: { transformMixedEsModules: true },

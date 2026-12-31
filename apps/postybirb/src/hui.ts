@@ -1,0 +1,2 @@
+
+Error.stackTraceLimit = 100;

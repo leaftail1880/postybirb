@@ -1,9 +1,9 @@
-import { LegacyImportDto } from '@postybirb/types';
-import { Injectable } from '@nestjs/common';
+import { Injectable, OnModuleInit } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { DatabaseEntity } from '@postybirb/database';
 import { Logger } from '@postybirb/logger';
 import { PlatformService } from '@postybirb/platform';
+import { LegacyImportDto } from '@postybirb/types';
 import { join } from 'path';
 import { AccountService } from '../account/account.service';
 import { publishEntityCreated } from '../common/events/entity-crud.events';
@@ -21,20 +21,22 @@ import { LegacyUserAccountConverter } from './converters/legacy-user-account.con
 import { LegacyWebsiteDataConverter } from './converters/legacy-website-data.converter';
 
 @Injectable()
-export class LegacyDatabaseImporterService {
+export class LegacyDatabaseImporterService implements OnModuleInit {
   private readonly logger = Logger(LegacyDatabaseImporterService.name);
 
-  protected readonly LEGACY_POSTYBIRB_PLUS_PATH: string;
+  protected LEGACY_POSTYBIRB_PLUS_PATH: string;
 
   constructor(
     private readonly accountService: AccountService,
     private readonly eventEmitter: EventEmitter2,
-    platform: PlatformService,
+    private readonly platform: PlatformService,
     private readonly submissionEventPublisher: SubmissionEventPublisher,
     private readonly fileService: FileService,
-  ) {
+  ) {}
+
+  onModuleInit() {
     this.LEGACY_POSTYBIRB_PLUS_PATH = join(
-      platform.app.getPath('documents'),
+      this.platform.app.getPath('documents'),
       'PostyBirb',
     );
   }
