@@ -6,7 +6,10 @@ import {
   AppBskyEmbedRecordWithMedia,
   AppBskyEmbedVideo,
   AppBskyFeedThreadgate,
-  AppBskyVideoGetJobStatus,
+  AppBskyFeedPost,
+  AppBskyRichtextFacet,
+  AppBskyVideoDefs,
+  AppBskyVideoGetAppBskyVideoDefs.JobStatus,
   AppBskyVideoGetUploadLimits,
   AppBskyVideoUploadVideo,
   AtpAgent,
@@ -15,9 +18,6 @@ import {
   ComAtprotoLabelDefs,
   ComAtprotoRepoStrongRef,
 } from '@atproto/api';
-import { ReplyRef } from '@atproto/api/dist/client/types/app/bsky/feed/post';
-import { isMention } from '@atproto/api/dist/client/types/app/bsky/richtext/facet';
-import { JobStatus } from '@atproto/api/dist/client/types/app/bsky/video/defs';
 import {
   BlueskyAccountData,
   BlueskyOAuthRoutes,
@@ -202,7 +202,7 @@ export default class Bluesky
     cancellationToken.throwIfAborted();
 
     const agent = this.getLoggedInAgent();
-    const reply = await this.getReplyRef(agent, postData.options.replyToUrl);
+    const reply = await this.getAppBskyFeedPost.ReplyRef(agent, postData.options.replyToUrl);
 
     const embed = await this.uploadEmbeds(agent, files, cancellationToken);
     const postResult = await this.createPost(postData, agent, embed, reply);
@@ -444,7 +444,7 @@ export default class Bluesky
     // When RichText.detectFacets encounters invalid mention (user does not exists) it sets did to empty string
     const invalidMentions = rt.facets
       ?.filter((e) =>
-        e.features.find((feature) => isMention(feature) && feature.did === ''),
+        e.features.find((feature) => AppBskyRichtextFacet.isMention(feature) && feature.did === ''),
       )
       .map((e) => rt.unicodeText.slice(e.index.byteStart, e.index.byteEnd));
 

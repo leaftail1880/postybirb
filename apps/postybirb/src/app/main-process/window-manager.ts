@@ -24,7 +24,7 @@ import { startupLoader } from './loader';
 import { hardenMainWindowWebContents } from './security';
 
 const logger = Logger('MainWindow');
-const appIcon = join(__dirname, 'assets/app-icon.png');
+const appIcon = join(__dirname, '../assets/app-icon.png');
 
 /**
  * Owns the lifecycle of the single main application window: creation, focusing,
@@ -104,7 +104,7 @@ export class WindowManager {
         contextIsolation: true,
         nodeIntegration: false,
         backgroundThrottling: false,
-        preload: join(__dirname, 'preload.js'),
+        preload: join(__dirname, '../preload/index.js'),
         webviewTag: true,
         spellcheck: StartupOptionsManager.get().spellchecker,
         devTools: true,
@@ -130,11 +130,12 @@ export class WindowManager {
   }
 
   private loadContent(window: BrowserWindow): void {
-    const url = environment.production
-      ? `https://localhost:${PostyBirbEnvConfig.port}`
-      : `http://localhost:${rendererAppPort}`;
+    const rendererUrl = process.env.ELECTRON_RENDERER_URL;
+    const loadPromise = rendererUrl
+      ? window.loadURL(rendererUrl)
+      : window.loadFile(join(__dirname, '../../postybirb-ui/index.html'));
 
-    window.loadURL(url).catch((error) => {
+    loadPromise.catch((error) => {
       logger
         .withError(toError(error))
         .error(`Failed to load main window URL: ${url}`);

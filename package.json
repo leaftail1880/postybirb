@@ -12,12 +12,12 @@
   },
   "license": "BSD-3-Clause",
   "private": true,
-  "main": "dist/apps/postybirb/main.js",
+  "main": "dist/apps/postybirb/main/index.js",
   "scripts": {
     "nx": "nx",
-    "start": "nx run-many -t serve --projects=postybirb,postybirb-ui --parallel",
-    "build": "nx run-many -t build --projects=postybirb,postybirb-ui --parallel",
-    "build:prod": "nx run-many -t build --configuration=production --projects=postybirb,postybirb-ui --parallel",
+    "start": "nx run postybirb:serve",
+    "build": "nx run postybirb:build",
+    "build:prod": "nx run postybirb:build:production",
     "lingui:extract": "lingui extract --clean",
     "make": "DEBUG=electron-builder electron-builder install-app-deps && DEBUG=electron-builder electron-builder -w portable",
     "electron-builder": "electron-builder",
@@ -48,7 +48,7 @@
     "refresh:sql": "rm -rf node_modules/better-sqlite3/; yarn; yarn run electron-builder install-app-deps"
   },
   "dependencies": {
-    "@atproto/api": "^0.15.7",
+    "@atproto/api": "^0.35.1",
     "@aws-crypto/sha256-js": "^5.2.0",
     "@aws-sdk/client-s3": "^3.925.0",
     "@azure/monitor-opentelemetry-exporter": "1.0.0-beta.38",
@@ -275,7 +275,6 @@
     "jiti": "2.4.2",
     "npm-run-all": "^4.1.5",
     "nx": "21.6.11",
-    "nx-electron": "21.0.1",
     "postcss-preset-mantine": "^1.17.0",
     "postcss-simple-vars": "^7.0.1",
     "prettier": "3",
@@ -285,7 +284,8 @@
     "typescript": "^5.8.3",
     "vite": "^7.3.2",
     "webpack": "^5.104.1",
-    "webpack-node-externals": "^3.0.0"
+    "webpack-node-externals": "^3.0.0",
+    "electron-vite": "^5.0.0"
   },
   "resolutions": {
     "node-abi": "^4.31.0",
