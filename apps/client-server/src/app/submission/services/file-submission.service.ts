@@ -1,22 +1,23 @@
 import {
-  CreateSubmissionDto,
-  EntityId,
-  FileSubmission,
-  ISubmission,
-  ReorderSubmissionFilesDto,
-  SubmissionFileMetadata,
-  SubmissionId,
-  SubmissionType,
-  UpdateAltFileDto,
-  isFileSubmission,
-} from '@postybirb/types';
-import {
   BadRequestException,
   forwardRef,
   Inject,
   Injectable,
 } from '@nestjs/common';
 import { SubmissionRepository } from '@postybirb/database';
+import {
+  CreateSubmissionDto,
+  EntityId,
+  FileSubmission,
+  isFileSubmission,
+  ISubmission,
+  ReorderSubmissionFilesDto,
+  SubmissionFileMetadata,
+  SubmissionId,
+  SubmissionType,
+  UpdateAltFileDto,
+} from '@postybirb/types';
+import type { ForwardRef } from '../../common/types/forward-ref';
 
 import { PostyBirbService } from '../../common/service/postybirb-service';
 import { FileService } from '../../file/file.service';
@@ -42,7 +43,7 @@ export class FileSubmissionService
   constructor(
     private readonly fileService: FileService,
     @Inject(forwardRef(() => SubmissionService))
-    private readonly submissionService: SubmissionService,
+    private readonly submissionService: ForwardRef<SubmissionService>,
     private readonly submissionEventPublisher: SubmissionEventPublisher,
     private readonly postingActivity: PostingActivityService,
   ) {

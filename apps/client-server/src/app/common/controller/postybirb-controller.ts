@@ -1,7 +1,7 @@
 import { Delete, Get, Param, Query } from '@nestjs/common';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { DatabaseEntity, EntityRepository, SchemaKey } from '@postybirb/database';
-import { EntityId } from '@postybirb/types';
+import { type EntityId } from '@postybirb/types';
 import { PostyBirbService } from '../service/postybirb-service';
 
 /**

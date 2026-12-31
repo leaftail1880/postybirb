@@ -47,7 +47,7 @@ import { WebsitesModule } from './websites/websites.module';
     SubmissionModule,
     SettingsModule,
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'postybirb-ui'),
+      rootPath: join(__dirname, '..', '..', 'postybirb-ui'),
       exclude: ['/api*'],
     }),
     FormGeneratorModule,

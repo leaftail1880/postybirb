@@ -1,7 +1,7 @@
 import {
   CheckPathDto,
   CreateDirectoryWatcherDto,
-  EntityId,
+  type EntityId,
   UpdateDirectoryWatcherDto,
 } from '@postybirb/types';
 import {

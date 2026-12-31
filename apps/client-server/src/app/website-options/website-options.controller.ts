@@ -1,8 +1,8 @@
 import {
   CreateWebsiteOptionsDto,
-  EntityId,
+  type EntityId,
   PreviewDescriptionDto,
-  SubmissionId,
+  type SubmissionId,
   UpdateSubmissionWebsiteOptionsDto,
   UpdateWebsiteOptionsDto,
   ValidateWebsiteOptionsDto,

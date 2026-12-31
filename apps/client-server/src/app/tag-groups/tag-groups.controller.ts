@@ -1,6 +1,6 @@
 import {
   CreateTagGroupDto,
-  EntityId,
+  type EntityId,
   UpdateTagGroupDto,
 } from '@postybirb/types';
 import { Body, Controller, Param, Patch, Post } from '@nestjs/common';

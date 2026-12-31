@@ -6,8 +6,8 @@ import {
 } from '@postybirb/form-builder';
 import {
   DescriptionType,
-  DescriptionValue,
-  TagValue,
+  type DescriptionValue,
+  type TagValue,
   TelegramAccountData,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';

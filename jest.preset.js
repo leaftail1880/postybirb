@@ -2,16 +2,17 @@
 // @ts-expect-error No types for this import
 const { transform: _, ...nxPreset } = require('@nx/jest/preset').default;
 const { join } = require('path');
-const basePath = __dirname.split(/(app|lib)/)[0];
+const basePath = join(process.cwd(), 'scripts/jest');
 
 /** @type {import('jest').Config} */
 const config = {
   ...nxPreset,
   setupFiles: [join(basePath, 'jest.setup.ts')],
-  reporters: ['summary', join(basePath, 'jest.reporter.js')],
+  reporters: ['summary', join(basePath, 'jest.reporter.cjs')],
   slowTestThreshold: 7000,
   cacheDirectory: join(process.cwd(), '.jest'),
   testEnvironment: 'node',
+  resolver: join(basePath, 'jest.esm-resolver.cjs'),
   transformIgnorePatterns: [
     // These packages are CJS already and give warnings about swc not being able to read source maps for them in CI
     '/diagnostic-channel/',

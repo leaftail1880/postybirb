@@ -1,5 +1,5 @@
 import { Controller, Get, Post } from '@nestjs/common';
-import { UpdateState } from '@postybirb/types';
+import { type UpdateState } from '@postybirb/types';
 import { UpdateService } from './update.service';
 
 @Controller('update')

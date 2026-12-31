@@ -1,11 +1,4 @@
 import {
-  AccountId,
-  CreateAccountDto,
-  EntityId,
-  SetWebsiteDataRequestDto,
-  UpdateAccountDto,
-} from '@postybirb/types';
-import {
   Body,
   Controller,
   Delete,
@@ -21,6 +14,13 @@ import {
   ApiOkResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import {
+  type AccountId,
+  CreateAccountDto,
+  EntityId,
+  SetWebsiteDataRequestDto,
+  UpdateAccountDto,
+} from '@postybirb/types';
 
 import { AccountService } from './account.service';
 

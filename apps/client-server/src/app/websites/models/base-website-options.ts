@@ -14,12 +14,12 @@ import {
 import {
   DefaultDescriptionValue,
   DefaultTagValue,
-  DescriptionValue,
+  type DescriptionValue,
   DynamicObject,
   IWebsiteFormFields,
   SubmissionRating,
   Tag,
-  TagValue,
+  type TagValue,
 } from '@postybirb/types';
 import { uniq } from 'lodash';
 import { Class } from 'type-fest';

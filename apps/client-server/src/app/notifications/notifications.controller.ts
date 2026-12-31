@@ -1,6 +1,6 @@
 import {
   CreateNotificationDto,
-  EntityId,
+  type EntityId,
   UpdateNotificationDto,
 } from '@postybirb/types';
 import {

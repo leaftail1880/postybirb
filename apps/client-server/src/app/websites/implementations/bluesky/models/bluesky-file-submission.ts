@@ -9,9 +9,9 @@ import {
 import {
   DefaultTagValue,
   DescriptionType,
-  DescriptionValue,
+  type DescriptionValue,
   SubmissionRating,
-  TagValue,
+  type TagValue,
 } from '@postybirb/types';
 import { sql } from 'drizzle-orm';
 import { MigrateWebsiteOptions } from '../../../decorators/migrate-website-options.decorator';

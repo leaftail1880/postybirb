@@ -1,8 +1,8 @@
 import {
-  EntityId,
+  type EntityId,
   ReorderSubmissionFilesDto,
-  SubmissionFileMetadata,
-  SubmissionId,
+  type SubmissionFileMetadata,
+  type SubmissionId,
   UpdateAltFileDto,
 } from '@postybirb/types';
 import {
@@ -26,7 +26,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 
-import { MulterFileInfo } from '../file/models/multer-file-info';
+import { type MulterFileInfo } from '../file/models/multer-file-info';
 
 import { FileSubmissionService } from './services/file-submission.service';
 import { SubmissionService } from './services/submission.service';

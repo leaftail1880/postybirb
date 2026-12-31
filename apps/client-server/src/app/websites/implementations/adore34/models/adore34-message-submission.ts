@@ -9,7 +9,7 @@ import {
 import {
   Adore34AccountData,
   DescriptionType,
-  DescriptionValue,
+  type DescriptionValue,
   SubmissionRating,
 } from '@postybirb/types';
 import { BaseWebsiteOptions } from '../../../models/base-website-options';
